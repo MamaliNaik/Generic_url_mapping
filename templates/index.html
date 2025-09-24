@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<title>Page Title</title>
+<style>
+    table, th, td { 
+  border: 1px solid black;
+}
+</style>
+</head>
+<body>
+ 
+  <a href="/contact">/contact</a>
+  <a href="/about">/about</a>
+
+{% comment %} <h1>This is a Heading</h1>
+<p>This is a paragraph.</p> {% endcomment %}
+{{peoples}}
+<table class='container'>
+  <tr>
+    <th>slno</th>
+    <th>Name</th>
+    <th>Age</th>
+  </tr>
+  {% for people in peoples%}
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{people.Name}}</td>
+    <td>{{people.age}}</td>
+    <td>{% if people.age < 18 %}Minor{% else %}😙{% endif %}</td>
+  </tr>
+  {% endfor %}
+  {{text}}
+</table>
+{% if cucumber in vegetables%} yes available {%else%}not available {% endif %}
+
+
+</body>
+</html>
